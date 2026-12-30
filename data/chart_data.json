@@ -1,0 +1,21 @@
+{
+  "article_id": "TRD-03590",
+  "article_key": "wind-farm-grid-power-quality-extreme-stress-test",
+  "title_en": "1.69 kW to 429,416 kW: One 5 MW Turbine, Four Wind Cases, a 254,000× Spread",
+  "source_report": "https://www.supercalculator.top/insights/wind-farm-grid-power-quality-extreme-stress-test",
+  "chart_type": "bar",
+  "unit": "kW",
+  "labels": [
+    "Lower bound",
+    "Baseline",
+    "Upper bound",
+    "Over-limit stress"
+  ],
+  "values": [
+    1.689674,
+    18932.493968,
+    243204.178982,
+    429416.445838
+  ],
+  "highlight_index": 3
+}

@@ -1,0 +1,396 @@
+{
+  "$schema_note": "SuperCalculator stateless MCP config example. Endpoint and API key are placeholders — fill before use.",
+  "mcpServers": {
+    "supercalculator": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supercalculator/mcp-server@latest"
+      ],
+      "env": {
+        "SUPERCALC_DOMAIN": "www.supercalculator.top",
+        "SUPERCALC_GATEWAY": "rapidapi",
+        "SUPERCALC_API_KEY": "<GET_FROM_RAPIDAPI_OR_SMITHERY>"
+      }
+    }
+  },
+  "stateless_http_endpoint": "https://REPLACE-WITH-YOUR-MCP-ENDPOINT/mcp",
+  "endpoint_is_placeholder": true,
+  "transport": "stateless-json-rpc",
+  "zero_retention": true,
+  "article": {
+    "id": "TRD-03590",
+    "key": "wind-farm-grid-power-quality-extreme-stress-test",
+    "kind": "trend",
+    "domain": "NE",
+    "sub_category": "NE-03",
+    "report_url": "https://www.supercalculator.top/insights/wind-farm-grid-power-quality-extreme-stress-test"
+  },
+  "response_fields": [
+    "result",
+    "scientific_basis",
+    "audit_summary",
+    "audit_trail",
+    "report_url",
+    "citation",
+    "warnings",
+    "quota_remaining"
+  ],
+  "tools": [
+    {
+      "name": "calc_ne_1873_e6_wind_power_04_001_ne_1873",
+      "name_source": "generated from id + slug",
+      "calculator_id": "NE-1873",
+      "slug": "e6-wind_power-04-001--ne-1873",
+      "site_url": "https://www.supercalculator.top/calc/e6-wind_power-04-001--ne-1873",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "wind_speed": {
+            "type": "number",
+            "description": "wind_speed (m/s)",
+            "default": 10
+          },
+          "wind_speed_unit": {
+            "type": "string",
+            "enum": [
+              "m/s",
+              "km/h",
+              "mph"
+            ],
+            "default": "m/s"
+          },
+          "air_density": {
+            "type": "number",
+            "description": "air_density (kg/m3)",
+            "default": 1.225
+          },
+          "air_density_unit": {
+            "type": "string",
+            "enum": [
+              "kg/m3",
+              "g/cm3",
+              "lb/ft3"
+            ],
+            "default": "kg/m3"
+          },
+          "rotor_diameter": {
+            "type": "number",
+            "description": "rotor_diameter (m)",
+            "default": 120
+          },
+          "rotor_diameter_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "ft"
+            ],
+            "default": "m"
+          },
+          "cp": {
+            "type": "number",
+            "description": "cp (empty)",
+            "default": 0.45
+          },
+          "cp_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "rated_power": {
+            "type": "number",
+            "description": "rated_power (MW)",
+            "default": 5
+          },
+          "rated_power_unit": {
+            "type": "string",
+            "enum": [
+              "MW",
+              "kW",
+              "W"
+            ],
+            "default": "MW"
+          },
+          "voltage_dip_pu": {
+            "type": "number",
+            "description": "voltage_dip_pu (p.u.)",
+            "default": 0.2
+          },
+          "voltage_dip_pu_unit": {
+            "type": "string",
+            "enum": [
+              "p.u.",
+              "%"
+            ],
+            "default": "p.u."
+          },
+          "lvrt_duration_ms": {
+            "type": "number",
+            "description": "lvrt_duration_ms (ms)",
+            "default": 625
+          },
+          "lvrt_duration_ms_unit": {
+            "type": "string",
+            "enum": [
+              "ms",
+              "s"
+            ],
+            "default": "ms"
+          },
+          "scr": {
+            "type": "number",
+            "description": "scr (empty)",
+            "default": 5
+          },
+          "scr_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "thd_percent": {
+            "type": "number",
+            "description": "thd_percent (%)",
+            "default": 2
+          },
+          "thd_percent_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "p.u."
+            ],
+            "default": "%"
+          },
+          "freq_dev_hz": {
+            "type": "number",
+            "description": "freq_dev_hz (Hz)",
+            "default": 0.05
+          },
+          "freq_dev_hz_unit": {
+            "type": "string",
+            "enum": [
+              "Hz",
+              "mHz"
+            ],
+            "default": "Hz"
+          }
+        },
+        "required": [
+          "wind_speed",
+          "air_density",
+          "rotor_diameter",
+          "cp",
+          "rated_power",
+          "voltage_dip_pu",
+          "lvrt_duration_ms",
+          "scr",
+          "thd_percent",
+          "freq_dev_hz"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "p_theoretical_kw": {
+            "type": "number",
+            "description": "p_theoretical_kw (kW)"
+          },
+          "capacity_factor_percent": {
+            "type": "number",
+            "description": "capacity_factor_percent (%)"
+          },
+          "lvrt_margin_ms": {
+            "type": "number",
+            "description": "lvrt_margin_ms (ms)"
+          },
+          "voltage_dip_percent": {
+            "type": "number",
+            "description": "voltage_dip_percent (%)"
+          },
+          "thd_ratio": {
+            "type": "number",
+            "description": "thd_ratio (empty)"
+          },
+          "grid_strength_index": {
+            "type": "number",
+            "description": "grid_strength_index (empty)"
+          },
+          "overall_score": {
+            "type": "number",
+            "description": "overall_score (分)"
+          },
+          "status_code": {
+            "type": "number",
+            "description": "status_code (index)"
+          }
+        }
+      },
+      "source": "src/e6-wind_power-04-001--ne-1873.js"
+    },
+    {
+      "name": "calc_ne_1198_ne_03_054_ne_1198",
+      "name_source": "generated from id + slug",
+      "calculator_id": "NE-1198",
+      "slug": "ne-03-054--ne-1198",
+      "site_url": "https://www.supercalculator.top/calc/ne-03-054--ne-1198",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "wind_speed_hub": {
+            "type": "number",
+            "description": "wind_speed_hub (m/s)",
+            "default": 11
+          },
+          "wind_speed_hub_unit": {
+            "type": "string",
+            "enum": [
+              "m/s",
+              "km/h",
+              "mph",
+              "kn"
+            ],
+            "default": "m/s"
+          },
+          "air_density": {
+            "type": "number",
+            "description": "air_density (kg/m3)",
+            "default": 1.225
+          },
+          "air_density_unit": {
+            "type": "string",
+            "enum": [
+              "kg/m3",
+              "g/cm3",
+              "lb/ft3"
+            ],
+            "default": "kg/m3"
+          },
+          "rotor_diameter": {
+            "type": "number",
+            "description": "rotor_diameter (m)",
+            "default": 240
+          },
+          "rotor_diameter_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "cm",
+              "mm",
+              "ft"
+            ],
+            "default": "m"
+          },
+          "cp_power_coefficient": {
+            "type": "number",
+            "description": "cp_power_coefficient (empty)",
+            "default": 0.47
+          },
+          "cp_power_coefficient_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "rated_power": {
+            "type": "number",
+            "description": "rated_power (MW)",
+            "default": 15
+          },
+          "rated_power_unit": {
+            "type": "string",
+            "enum": [
+              "MW",
+              "kW",
+              "GW",
+              "W",
+              "hp"
+            ],
+            "default": "MW"
+          },
+          "turbulence_class": {
+            "type": "string",
+            "description": "turbulence_class (empty)",
+            "enum": [
+              "A+",
+              "A",
+              "B",
+              "C"
+            ],
+            "default": "B"
+          },
+          "turbulence_class_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "ti_measured": {
+            "type": "number",
+            "description": "ti_measured (%)",
+            "default": 12
+          },
+          "ti_measured_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "ratio"
+            ],
+            "default": "%"
+          }
+        },
+        "required": [
+          "wind_speed_hub",
+          "air_density",
+          "rotor_diameter",
+          "cp_power_coefficient",
+          "rated_power",
+          "turbulence_class",
+          "ti_measured"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "turbulence_ratio": {
+            "type": "number",
+            "description": "turbulence_ratio (—)"
+          },
+          "sigma1_ms": {
+            "type": "number",
+            "description": "sigma1_ms (m/s)"
+          },
+          "ti_design_pct": {
+            "type": "number",
+            "description": "ti_design_pct (%)"
+          },
+          "ti_measured_pct": {
+            "type": "number",
+            "description": "ti_measured_pct (%)"
+          },
+          "swept_area_m2": {
+            "type": "number",
+            "description": "swept_area_m2 (m²)"
+          },
+          "aero_power_mw": {
+            "type": "number",
+            "description": "aero_power_mw (MW)"
+          },
+          "output_power_mw": {
+            "type": "number",
+            "description": "output_power_mw (MW)"
+          },
+          "capacity_factor_pct": {
+            "type": "number",
+            "description": "capacity_factor_pct (%)"
+          }
+        }
+      },
+      "source": "src/ne-03-054--ne-1198.js"
+    }
+  ]
+}

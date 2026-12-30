@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1.69 kW to 429,416 kW: One 5 MW Turbine, Four Wind Cases, a 254,000× Spread — Offline Preview</title>
+<style>
+:root{--blue:#2563EB;--slate:#0F172A;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--ok:#059669;--warn:#D97706;--crit:#DC2626}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--slate);background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+h1{font-size:26px;line-height:1.3;margin:8px 0 6px}h2{font-size:18px;margin:26px 0 12px}.sub{color:var(--muted);font-size:14px}
+.chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:#EFF6FF;color:var(--blue);margin-right:6px}
+.chip.dark{background:#E2E8F0;color:var(--slate)}.grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:#fff;color:var(--slate)}
+input:focus,select:focus{outline:2px solid #BFDBFE;border-color:var(--blue)}.row{display:flex;gap:8px}.row>*{flex:1}
+button{cursor:pointer;font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--slate);padding:9px 14px}
+button:hover{border-color:var(--blue);color:var(--blue)}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.primary:hover{background:#1D4ED8;color:#fff}
+.btnbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.result{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:2px 0 2px}.unit{color:var(--muted);font-size:13px}
+.status{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:99px}
+.status.safe{background:#ECFDF5;color:var(--ok)}.status.warning{background:#FFFBEB;color:var(--warn)}.status.critical{background:#FEF2F2;color:var(--crit)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#F8FAFC}td.mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:170px;padding:10px 0;border-bottom:1px solid var(--line)}.bar{flex:1;background:linear-gradient(180deg,#60A5FA,#2563EB);border-radius:6px 6px 0 0;min-height:4px;position:relative}
+.bar.hl{background:linear-gradient(180deg,#FCD34D,#D97706)}.bar span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+.xlab{display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--muted);text-align:center}.xlab>*{flex:1;word-break:break-word}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}a{color:var(--blue)}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header>
+<span class="chip">New Energy &amp; Storage</span><span class="chip dark">NE-03</span><span class="chip dark">trend</span>
+<h1>1.69 kW to 429,416 kW: One 5 MW Turbine, Four Wind Cases, a 254,000× Spread</h1>
+<div class="sub">Extreme-condition stress test of the wind farm grid-connection and power-quality calculator at a 110 kV booster station with a 625 ms LVRT envelope</div>
+<div class="sub" style="margin-top:6px">Offline interactive preview · single file, zero CDN · 2 real calculators inlined</div>
+</header>
+<h2>Chart data · bar (kW)</h2><div class="card"><div class="bars">
+<div class="bar" style="height:4px"><span>1.689674</span></div>
+<div class="bar" style="height:6px"><span>18932.493968</span></div>
+<div class="bar" style="height:79px"><span>243204.178982</span></div>
+<div class="bar hl" style="height:140px"><span>429416.445838</span></div>
+</div><div class="xlab">
+<div>Lower bound</div>
+<div>Baseline</div>
+<div>Upper bound</div>
+<div>Over-limit stress</div>
+</div></div>
+<h2>Interactive calculator</h2>
+<div class="grid">
+<div class="card"><label>Calculator</label><select id="calcSel"></select><div id="fields"></div>
+<label>Preset (sample_cases)</label><select id="caseSel"></select>
+<div class="btnbar"><button class="primary" id="runBtn">Run calculation</button><button id="resetBtn">Reset defaults</button></div>
+<p class="small" style="margin-top:14px">Switch parameters above — results recompute instantly. All logic is the exact <code>implementation.js_code</code> from SuperCalculator, inlined into this file.</p></div>
+<div class="card"><div class="sub">PRIMARY OUTPUT</div><div class="result" id="mainOut">—</div><div class="unit" id="mainUnit"></div>
+<div style="margin-top:10px"><span class="status safe" id="statusBadge">safe</span> <span class="small" id="calcId"></span></div>
+<h2 style="margin-top:22px">All outputs</h2><table><thead><tr><th>Output</th><th>Value</th><th>Unit</th></tr></thead><tbody id="outBody"></tbody></table>
+<h2 style="margin-top:22px">Audit steps</h2><table><thead><tr><th>#</th><th>Formula</th><th>Substituted</th><th>Value</th><th>Unit</th></tr></thead><tbody id="stepBody"></tbody></table></div>
+</div>
+<footer><div>MIT © TRANSCEND DATA LLC · <a href="https://www.supercalculator.top/insights/wind-farm-grid-power-quality-extreme-stress-test" target="_blank" rel="noopener">https://www.supercalculator.top/insights/wind-farm-grid-power-quality-extreme-stress-test</a></div>
+<a id="pdfBtn" href="https://www.supercalculator.top/calc/e6-wind_power-04-001--ne-1873" target="_blank" rel="noopener"><button class="primary">前往 SuperCalculator 导出带审计链 PDF 报告 →</button></a></footer>
+</div><script>
+const SCHEMAS = {"e6-wind_power-04-001--ne-1873":{"id":"NE-1873","title":"Wind Farm Grid Connection & Power Quality — 110 kV Booster Station, LVRT 625 ms","url":"https://www.supercalculator.top/calc/e6-wind_power-04-001--ne-1873","inputs":[{"key":"wind_speed","type":"number","def":10,"unit":"m/s","units":["m/s","km/h","mph"],"min":0,"max":50,"step":0.1,"options":null},{"key":"air_density","type":"number","def":1.225,"unit":"kg/m3","units":["kg/m3","g/cm3","lb/ft3"],"min":0.5,"max":1.5,"step":0.001,"options":null},{"key":"rotor_diameter","type":"number","def":120,"unit":"m","units":["m","ft"],"min":10,"max":300,"step":0.1,"options":null},{"key":"cp","type":"number","def":0.45,"unit":"empty","units":["empty"],"min":0,"max":0.593,"step":0.001,"options":null},{"key":"rated_power","type":"number","def":5,"unit":"MW","units":["MW","kW","W"],"min":0.1,"max":20,"step":0.1,"options":null},{"key":"voltage_dip_pu","type":"number","def":0.2,"unit":"p.u.","units":["p.u.","%"],"min":0,"max":1,"step":0.01,"options":null},{"key":"lvrt_duration_ms","type":"number","def":625,"unit":"ms","units":["ms","s"],"min":0,"max":3000,"step":1,"options":null},{"key":"scr","type":"number","def":5,"unit":"empty","units":["empty"],"min":1,"max":50,"step":0.1,"options":null},{"key":"thd_percent","type":"number","def":2,"unit":"%","units":["%","p.u."],"min":0,"max":20,"step":0.1,"options":null},{"key":"freq_dev_hz","type":"number","def":0.05,"unit":"Hz","units":["Hz","mHz"],"min":0,"max":2,"step":0.01,"options":null}],"outputs":[{"key":"p_theoretical_kw","unit":"kW","primary":true},{"key":"capacity_factor_percent","unit":"%","primary":false},{"key":"lvrt_margin_ms","unit":"ms","primary":false},{"key":"voltage_dip_percent","unit":"%","primary":false},{"key":"thd_ratio","unit":"empty","primary":false},{"key":"grid_strength_index","unit":"empty","primary":false},{"key":"overall_score","unit":"分","primary":false},{"key":"status_code","unit":"index","primary":false}],"cases":[{"case_id":"case-01-standard","name":"Standard Operating Condition","inputs":{"wind_speed":10,"air_density":1.225,"rotor_diameter":120,"cp":0.45,"rated_power":5,"voltage_dip_pu":0.2,"lvrt_duration_ms":500,"scr":5,"thd_percent":2,"freq_dev_hz":0.05},"units":{"wind_speed":"m/s","air_density":"kg/m3","rotor_diameter":"m","cp":"empty","rated_power":"MW","voltage_dip_pu":"p.u.","lvrt_duration_ms":"ms","scr":"empty","thd_percent":"%","freq_dev_hz":"Hz"}},{"case_id":"case-02-high-load","name":"High-Load Boundary Condition","inputs":{"wind_speed":12,"air_density":1.225,"rotor_diameter":120,"cp":0.48,"rated_power":5,"voltage_dip_pu":0.2,"lvrt_duration_ms":600,"scr":2.5,"thd_percent":3.5,"freq_dev_hz":0.25},"units":{"wind_speed":"m/s","air_density":"kg/m3","rotor_diameter":"m","cp":"empty","rated_power":"MW","voltage_dip_pu":"p.u.","lvrt_duration_ms":"ms","scr":"empty","thd_percent":"%","freq_dev_hz":"Hz"}},{"case_id":"case-03-critical-alert","name":"Over-Limit Critical Alert","inputs":{"wind_speed":15,"air_density":1.225,"rotor_diameter":120,"cp":0.5,"rated_power":5,"voltage_dip_pu":0.15,"lvrt_duration_ms":800,"scr":1.5,"thd_percent":6,"freq_dev_hz":0.6},"units":{"wind_speed":"m/s","air_density":"kg/m3","rotor_diameter":"m","cp":"empty","rated_power":"MW","voltage_dip_pu":"p.u.","lvrt_duration_ms":"ms","scr":"empty","thd_percent":"%","freq_dev_hz":"Hz"}},{"case_id":"case-04-imperial-units","name":"Imperial / Mixed Units Condition","inputs":{"wind_speed":22.37,"air_density":0.0765,"rotor_diameter":393.7,"cp":0.45,"rated_power":5000,"voltage_dip_pu":20,"lvrt_duration_ms":0.5,"scr":5,"thd_percent":2,"freq_dev_hz":0.05},"units":{"wind_speed":"mph","air_density":"lb/ft3","rotor_diameter":"ft","cp":"empty","rated_power":"kW","voltage_dip_pu":"%","lvrt_duration_ms":"s","scr":"empty","thd_percent":"%","freq_dev_hz":"Hz"}},{"case_id":"case-05-precision-check","name":"Precision Margin Verification","inputs":{"wind_speed":9.5,"air_density":1.225,"rotor_diameter":120,"cp":0.44,"rated_power":5,"voltage_dip_pu":0.2,"lvrt_duration_ms":550,"scr":4,"thd_percent":2.5,"freq_dev_hz":0.1},"units":{"wind_speed":"m/s","air_density":"kg/m3","rotor_diameter":"m","cp":"empty","rated_power":"MW","voltage_dip_pu":"p.u.","lvrt_duration_ms":"ms","scr":"empty","thd_percent":"%","freq_dev_hz":"Hz"}}]},"ne-03-054--ne-1198":{"id":"NE-1198","title":"Offshore 15MW Wind Turbine · Turbulence Intensity Verification Calculator","url":"https://www.supercalculator.top/calc/ne-03-054--ne-1198","inputs":[{"key":"wind_speed_hub","type":"number","def":11,"unit":"m/s","units":["m/s","km/h","mph","kn"],"min":0,"max":60,"step":0.1,"options":null},{"key":"air_density","type":"number","def":1.225,"unit":"kg/m3","units":["kg/m3","g/cm3","lb/ft3"],"min":0.5,"max":2,"step":0.001,"options":null},{"key":"rotor_diameter","type":"number","def":240,"unit":"m","units":["m","cm","mm","ft"],"min":50,"max":400,"step":0.5,"options":null},{"key":"cp_power_coefficient","type":"number","def":0.47,"unit":"empty","units":["empty"],"min":0.05,"max":0.593,"step":0.001,"options":null},{"key":"rated_power","type":"number","def":15,"unit":"MW","units":["MW","kW","GW","W","hp"],"min":0.1,"max":30,"step":0.1,"options":null},{"key":"turbulence_class","type":"select","def":"B","unit":"empty","units":["empty"],"options":["A+","A","B","C"]},{"key":"ti_measured","type":"number","def":12,"unit":"%","units":["%","ratio"],"min":0,"max":60,"step":0.1,"options":null}],"outputs":[{"key":"turbulence_ratio","unit":"—","primary":true},{"key":"sigma1_ms","unit":"m/s","primary":false},{"key":"ti_design_pct","unit":"%","primary":false},{"key":"ti_measured_pct","unit":"%","primary":false},{"key":"swept_area_m2","unit":"m²","primary":false},{"key":"aero_power_mw","unit":"MW","primary":false},{"key":"output_power_mw","unit":"MW","primary":false},{"key":"capacity_factor_pct","unit":"%","primary":false}],"cases":[{"case_id":"case-01-standard","name":"Standard Operating Condition","inputs":{"wind_speed_hub":11,"air_density":1.225,"rotor_diameter":240,"cp_power_coefficient":0.47,"rated_power":15,"turbulence_class":"B","ti_measured":11},"units":{"wind_speed_hub":"m/s","air_density":"kg/m3","rotor_diameter":"m","rated_power":"MW","ti_measured":"%"}},{"case_id":"case-02-high-load","name":"High-Load Boundary Condition","inputs":{"wind_speed_hub":12,"air_density":1.225,"rotor_diameter":240,"cp_power_coefficient":0.46,"rated_power":15,"turbulence_class":"B","ti_measured":18.5},"units":{"wind_speed_hub":"m/s","air_density":"kg/m3","rotor_diameter":"m","rated_power":"MW","ti_measured":"%"}},{"case_id":"case-03-critical-alert","name":"Over-Limit Critical Alert","inputs":{"wind_speed_hub":10,"air_density":1.225,"rotor_diameter":240,"cp_power_coefficient":0.45,"rated_power":15,"turbulence_class":"B","ti_measured":25},"units":{"wind_speed_hub":"m/s","air_density":"kg/m3","rotor_diameter":"m","rated_power":"MW","ti_measured":"%"}},{"case_id":"case-04-imperial-units","name":"Imperial / Mixed Units Condition","inputs":{"wind_speed_hub":24.6,"air_density":1.225,"rotor_diameter":787.4,"cp_power_coefficient":0.47,"rated_power":15,"turbulence_class":"B","ti_measured":11.5},"units":{"wind_speed_hub":"mph","air_density":"kg/m3","rotor_diameter":"ft","rated_power":"MW","ti_measured":"%"}},{"case_id":"case-05-precision-check","name":"Precision Margin Verification","inputs":{"wind_speed_hub":13,"air_density":1.225,"rotor_diameter":240,"cp_power_coefficient":0.472,"rated_power":15,"turbulence_class":"B","ti_measured":15},"units":{"wind_speed_hub":"m/s","air_density":"kg/m3","rotor_diameter":"m","rated_power":"MW","ti_measured":"%"}}]}};
+const CALCS = {};
+CALCS["e6-wind_power-04-001--ne-1873"] = (function () {
+function calculate(inputs, units) {
+  const inp = inputs || {};
+  const u = units || {};
+  const num = (v, d) => {
+    const n = Number(v);
+    return (v === undefined || v === null || v === '' || isNaN(n)) ? d : n;
+  };
+  const unitOf = (k, d) => (u[k] !== undefined && u[k] !== null && u[k] !== '') ? u[k] : d;
+
+  const wsUnit = unitOf('wind_speed', 'm/s');
+  const wsFactor = wsUnit === 'km/h' ? 1 / 3.6 : (wsUnit === 'mph' ? 0.44704 : 1);
+  const windSpeed = num(inp.wind_speed, 10) * wsFactor;
+
+  const rhoUnit = unitOf('air_density', 'kg/m3');
+  const rhoFactor = rhoUnit === 'g/cm3' ? 1000 : (rhoUnit === 'lb/ft3' ? 16.0185 : 1);
+  const airDensity = num(inp.air_density, 1.225) * rhoFactor;
+
+  const dUnit = unitOf('rotor_diameter', 'm');
+  const dFactor = dUnit === 'ft' ? 0.3048 : 1;
+  const rotorDiameter = num(inp.rotor_diameter, 120) * dFactor;
+
+  const cp = num(inp.cp, 0.45);
+
+  const pUnit = unitOf('rated_power', 'MW');
+  const pFactor = pUnit === 'kW' ? 0.001 : (pUnit === 'W' ? 1e-6 : 1);
+  const ratedPower = num(inp.rated_power, 5) * pFactor;
+
+  const vUnit = unitOf('voltage_dip_pu', 'p.u.');
+  const vFactor = vUnit === '%' ? 0.01 : 1;
+  const voltageDip = num(inp.voltage_dip_pu, 0.2) * vFactor;
+
+  const tUnit = unitOf('lvrt_duration_ms', 'ms');
+  const tFactor = tUnit === 's' ? 1000 : 1;
+  const lvrtDuration = num(inp.lvrt_duration_ms, 625) * tFactor;
+
+  const scr = num(inp.scr, 5);
+
+  const thdUnit = unitOf('thd_percent', '%');
+  const thdFactor = thdUnit === 'p.u.' ? 100 : 1;
+  const thdPercent = num(inp.thd_percent, 2) * thdFactor;
+
+  const fUnit = unitOf('freq_dev_hz', 'Hz');
+  const fFactor = fUnit === 'mHz' ? 0.001 : 1;
+  const freqDev = num(inp.freq_dev_hz, 0.05) * fFactor;
+
+  const safeRho = airDensity > 0 ? airDensity : 1.225;
+  const safeD = rotorDiameter > 0 ? rotorDiameter : 120;
+  const safeCp = Math.min(Math.max(cp, 0), 0.593);
+  const safeV = Math.max(windSpeed, 0);
+  const safeRated = ratedPower > 0 ? ratedPower : 5;
+
+  const area = Math.PI * Math.pow(safeD / 2, 2);
+  const pW = 0.5 * safeRho * area * safeCp * Math.pow(safeV, 3);
+  const pKW = pW / 1000;
+  const cf = (pKW / (safeRated * 1000)) * 100;
+  const lvrtMargin = 625 - lvrtDuration;
+  const dipPercent = voltageDip * 100;
+  const thdRatio = thdPercent / 100;
+  const gridStrength = scr;
+
+  let score = 100;
+  if (lvrtMargin < 0) score -= 40;
+  else if (lvrtMargin < 50) score -= 15;
+  if (voltageDip < 0.2) score -= 30;
+  else if (voltageDip < 0.3) score -= 10;
+  if (thdPercent > 5) score -= 25;
+  else if (thdPercent > 3) score -= 10;
+  if (scr < 2) score -= 25;
+  else if (scr < 3) score -= 10;
+  if (Math.abs(freqDev) > 0.5) score -= 20;
+  else if (Math.abs(freqDev) > 0.2) score -= 8;
+  score = Math.max(0, Math.min(100, score));
+
+  let status = 'safe';
+  let triggered = 0;
+  if (lvrtMargin < 0 || voltageDip < 0.2 || thdPercent > 5 || scr < 2 || Math.abs(freqDev) > 0.5) {
+    status = 'critical';
+    triggered = 2;
+  } else if (lvrtMargin < 50 || thdPercent > 3 || scr < 3 || Math.abs(freqDev) > 0.2) {
+    status = 'warning';
+    triggered = 1;
+  }
+
+  const steps = [
+    { step_no: 1, key: 'wind_speed', formula: 'v_SI = v × k_unit', substituted: 'v = ' + windSpeed.toFixed(3) + ' m/s', value: windSpeed, unit: 'm/s' },
+    { step_no: 2, key: 'air_density', formula: 'rho_SI = rho × k_unit', substituted: 'rho = ' + airDensity.toFixed(4) + ' kg/m3', value: airDensity, unit: 'kg/m3' },
+    { step_no: 3, key: 'rotor_diameter', formula: 'D_SI = D × k_unit', substituted: 'D = ' + rotorDiameter.toFixed(2) + ' m', value: rotorDiameter, unit: 'm' },
+    { step_no: 4, key: 'swept_area', formula: 'A = pi × (D/2)^2', substituted: 'A = pi × (' + (safeD / 2).toFixed(2) + ')^2 = ' + area.toFixed(2) + ' m2', value: area, unit: 'm2' },
+    { step_no: 5, key: 'p_theoretical_kw', formula: 'P = 0.5 × rho × A × Cp × v^3', substituted: 'P = 0.5 × ' + safeRho.toFixed(4) + ' × ' + area.toFixed(2) + ' × ' + safeCp.toFixed(3) + ' × ' + Math.pow(safeV, 3).toFixed(1) + ' = ' + pKW.toFixed(2) + ' kW', value: pKW, unit: 'kW' },
+    { step_no: 6, key: 'capacity_factor_percent', formula: 'CF = P / P_rated × 100%', substituted: 'CF = ' + pKW.toFixed(2) + ' / ' + (safeRated * 1000).toFixed(0) + ' × 100% = ' + cf.toFixed(2) + '%', value: cf, unit: '%' },
+    { step_no: 7, key: 'lvrt_margin_ms', formula: 'dt = 625 - t_LVRT', substituted: 'dt = 625 - ' + lvrtDuration.toFixed(1) + ' = ' + lvrtMargin.toFixed(1) + ' ms', value: lvrtMargin, unit: 'ms' },
+    { step_no: 8, key: 'overall_score', formula: 'S = 100 - sum(penalty)', substituted: 'S = ' + score.toFixed(1) + ' 分', value: score, unit: '分' }
+  ];
+
+  return {
+    outputs: {
+      p_theoretical_kw: pKW,
+      capacity_factor_percent: cf,
+      lvrt_margin_ms: lvrtMargin,
+      voltage_dip_percent: dipPercent,
+      thd_ratio: thdRatio,
+      grid_strength_index: gridStrength,
+      overall_score: score,
+      status_code: triggered
+    },
+    steps: steps,
+    status: status,
+    triggered_threshold_index: triggered
+  };
+}
+return { calculate };
+})();
+
+CALCS["ne-03-054--ne-1198"] = (function () {
+function calculate(inputs, units) {
+  const inp = inputs || {};
+  const u = units || {};
+  const steps = [];
+
+  const toNum = (val, fallback) => {
+    const n = typeof val === 'number' ? val : parseFloat(val);
+    return Number.isFinite(n) ? n : fallback;
+  };
+  const pick = (map, unit) => {
+    if (typeof unit === 'string' && Object.prototype.hasOwnProperty.call(map, unit)) {
+      return map[unit];
+    }
+    return 1;
+  };
+
+  const F_WIND = { 'm/s': 1, 'km/h': 1 / 3.6, 'mph': 0.44704, 'kn': 0.514444 };
+  const F_RHO = { 'kg/m3': 1, 'kg/m³': 1, 'g/cm3': 1000, 'lb/ft3': 16.018463 };
+  const F_DIA = { 'm': 1, 'cm': 0.01, 'mm': 0.001, 'ft': 0.3048 };
+  const F_PWR = { 'MW': 1, 'kW': 0.001, 'GW': 1000, 'W': 1e-6, 'hp': 0.0007457 };
+  const F_TI = { '%': 1, 'pct': 1, 'ratio': 100, '': 1 };
+  const TI_CLASS = { 'A+': 0.18, 'A': 0.16, 'B': 0.14, 'C': 0.12 };
+  const B_SLOPE = 5.6;
+
+  const vHub = toNum(inp.wind_speed_hub, 11) * pick(F_WIND, u.wind_speed_hub);
+  const rho = toNum(inp.air_density, 1.225) * pick(F_RHO, u.air_density);
+  const dia = toNum(inp.rotor_diameter, 240) * pick(F_DIA, u.rotor_diameter);
+  const cpRaw = toNum(inp.cp_power_coefficient, 0.47);
+  const rated = toNum(inp.rated_power, 15) * pick(F_PWR, u.rated_power);
+  const tiMeasPct = toNum(inp.ti_measured, 12) * pick(F_TI, u.ti_measured);
+  const clsRaw = (inp.turbulence_class === undefined || inp.turbulence_class === null) ? 'B' : inp.turbulence_class;
+  const clsKey = String(clsRaw).trim();
+  const iRef = Object.prototype.hasOwnProperty.call(TI_CLASS, clsKey) ? TI_CLASS[clsKey] : 0.14;
+
+  const vSafe = vHub > 0 ? vHub : 0;
+  const rhoSafe = rho > 0 ? rho : 0;
+  const cpSafe = Math.min(Math.max(cpRaw, 0.05), 0.5925);
+  const ratedSafe = rated > 0 ? rated : 0;
+
+  steps.push({
+    step_no: 1,
+    key: 'normalization',
+    formula: 'x_SI = x_input × k_unit',
+    substituted: 'V_hub=' + vSafe.toFixed(4) + ' m/s, ρ=' + rhoSafe.toFixed(4) + ' kg/m³, D=' + dia.toFixed(3) + ' m, C_p=' + cpSafe.toFixed(4) + ', P_rated=' + ratedSafe.toFixed(4) + ' MW, TI_meas=' + tiMeasPct.toFixed(3) + '%',
+    value: vSafe,
+    unit: 'm/s'
+  });
+
+  const area = Math.PI * dia * dia / 4;
+  steps.push({
+    step_no: 2,
+    key: 'swept_area_m2',
+    formula: 'A = π · D² / 4',
+    substituted: 'A = π × ' + dia.toFixed(3) + '² / 4',
+    value: area,
+    unit: 'm²'
+  });
+
+  const aeroMW = 0.5 * rhoSafe * area * cpSafe * Math.pow(vSafe, 3) / 1e6;
+  steps.push({
+    step_no: 3,
+    key: 'aero_power_mw',
+    formula: 'P_aero = ½ ρ A C_p v³',
+    substituted: 'P_aero = 0.5 × ' + rhoSafe.toFixed(4) + ' × ' + area.toFixed(2) + ' × ' + cpSafe.toFixed(4) + ' × ' + vSafe.toFixed(3) + '³ / 1e6',
+    value: aeroMW,
+    unit: 'MW'
+  });
+
+  const outMW = Math.min(aeroMW, ratedSafe);
+  steps.push({
+    step_no: 4,
+    key: 'output_power_mw',
+    formula: 'P_out = min(P_aero, P_rated)',
+    substituted: 'P_out = min(' + aeroMW.toFixed(4) + ', ' + ratedSafe.toFixed(4) + ')',
+    value: outMW,
+    unit: 'MW'
+  });
+
+  const cf = ratedSafe > 0 ? (outMW / ratedSafe) * 100 : 0;
+  steps.push({
+    step_no: 5,
+    key: 'capacity_factor_pct',
+    formula: 'CF = P_out / P_rated × 100%',
+    substituted: 'CF = ' + outMW.toFixed(4) + ' / ' + ratedSafe.toFixed(4) + ' × 100',
+    value: cf,
+    unit: '%'
+  });
+
+  const sigma1 = iRef * (0.75 * vSafe + B_SLOPE);
+  steps.push({
+    step_no: 6,
+    key: 'sigma1_ms',
+    formula: 'σ₁ = I_ref × (0.75 V_hub + 5.6)',
+    substituted: 'σ₁ = ' + iRef.toFixed(3) + ' × (0.75 × ' + vSafe.toFixed(3) + ' + 5.6)',
+    value: sigma1,
+    unit: 'm/s'
+  });
+
+  const tiDesignPct = vSafe > 0 ? (sigma1 / vSafe) * 100 : 0;
+  steps.push({
+    step_no: 7,
+    key: 'ti_design_pct',
+    formula: 'TI_design = σ₁ / V_hub × 100%',
+    substituted: 'TI_design = ' + sigma1.toFixed(4) + ' / ' + vSafe.toFixed(3) + ' × 100',
+    value: tiDesignPct,
+    unit: '%'
+  });
+
+  const ratio = tiDesignPct > 0 ? tiMeasPct / tiDesignPct : 0;
+  steps.push({
+    step_no: 8,
+    key: 'turbulence_ratio',
+    formula: 'R = TI_measured / TI_design',
+    substituted: 'R = ' + tiMeasPct.toFixed(3) + ' / ' + tiDesignPct.toFixed(3),
+    value: ratio,
+    unit: '—'
+  });
+
+  let status = 'safe';
+  let idx = 0;
+  if (vSafe <= 0 || ratedSafe <= 0 || !Number.isFinite(ratio)) {
+    status = 'critical';
+    idx = 2;
+  } else if (ratio > 1.2) {
+    status = 'critical';
+    idx = 2;
+  } else if (ratio > 1.0) {
+    status = 'warning';
+    idx = 1;
+  }
+
+  steps.push({
+    step_no: 9,
+    key: 'threshold_judgement',
+    formula: 'R ≤ 1.0 → safe; 1.0 < R ≤ 1.2 → warning; R > 1.2 → critical',
+    substituted: 'R = ' + (Number.isFinite(ratio) ? ratio.toFixed(4) : 'NaN'),
+    value: idx,
+    unit: 'level'
+  });
+
+  return {
+    outputs: {
+      turbulence_ratio: Number(ratio.toFixed(4)),
+      sigma1_ms: Number(sigma1.toFixed(4)),
+      ti_design_pct: Number(tiDesignPct.toFixed(3)),
+      ti_measured_pct: Number(tiMeasPct.toFixed(3)),
+      swept_area_m2: Number(area.toFixed(2)),
+      aero_power_mw: Number(aeroMW.toFixed(4)),
+      output_power_mw: Number(outMW.toFixed(4)),
+      capacity_factor_pct: Number(cf.toFixed(3))
+    },
+    steps: steps,
+    status: status,
+    triggered_threshold_index: idx
+  };
+}
+return { calculate };
+})();
+
+const $ = id => document.getElementById(id);
+const sel = $('calcSel'), fields = $('fields'), caseSel = $('caseSel');
+function num(v){ if(typeof v === 'number') return Number.isFinite(v) ? (Math.round(v*1e6)/1e6).toString() : String(v); return v === null || v === undefined ? '-' : String(v); }
+Object.keys(SCHEMAS).forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = SCHEMAS[s].id + ' · ' + SCHEMAS[s].title; sel.appendChild(o); });
+function buildFields(slug){
+  const sc = SCHEMAS[slug]; fields.innerHTML = '';
+  sc.inputs.forEach(i => {
+    const lab = document.createElement('label'); lab.textContent = i.key + (i.unit ? ' (' + i.unit + ')' : ''); fields.appendChild(lab);
+    const row = document.createElement('div'); row.className = 'row';
+    let inp;
+    if (i.options && i.options.length){ inp = document.createElement('select'); i.options.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=String(v); inp.appendChild(o); }); }
+    else { inp = document.createElement('input'); inp.type='number'; if(i.min!==undefined) inp.min=i.min; if(i.max!==undefined) inp.max=i.max; inp.step = i.step || 'any'; }
+    inp.id = 'f_' + i.key; inp.dataset.key = i.key; inp.value = i.def === undefined || i.def === null ? '' : i.def;
+    inp.addEventListener('input', run); inp.addEventListener('change', run);
+    row.appendChild(inp);
+    if (i.units && i.units.length > 1){ const u = document.createElement('select'); u.id='u_'+i.key; u.dataset.unit=i.key; i.units.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;u.appendChild(o);}); u.value=i.unit; u.addEventListener('change',run); row.appendChild(u); }
+    fields.appendChild(row);
+  });
+  caseSel.innerHTML = '';
+  const none = document.createElement('option'); none.value=''; none.textContent='— manual —'; caseSel.appendChild(none);
+  sc.cases.forEach((c,idx)=>{ const o=document.createElement('option'); o.value=String(idx); o.textContent=c.case_id+' · '+c.name; caseSel.appendChild(o); });
+}
+function collect(slug){
+  const sc = SCHEMAS[slug], inputs={}, units={};
+  sc.inputs.forEach(i=>{
+    const el = document.getElementById('f_'+i.key); let v = el ? el.value : i.def;
+    if (!(i.options && i.options.length) && v !== '') v = Number(v);
+    inputs[i.key] = v;
+    const u = document.getElementById('u_'+i.key); if(u) units[i.key]=u.value; else if(i.unit) units[i.key]=i.unit;
+  });
+  return {inputs, units};
+}
+function run(){
+  const slug = sel.value, sc = SCHEMAS[slug], fn = CALCS[slug];
+  if(!fn || !fn.calculate) return;
+  const {inputs, units} = collect(slug);
+  let r;
+  try { r = fn.calculate(inputs, units); } catch(e){ $('mainOut').textContent='error'; $('mainUnit').textContent=String(e.message||e); return; }
+  const outs = (r && r.outputs) || {};
+  const primary = sc.outputs.find(o=>o.primary) || sc.outputs[0];
+  const pk = primary ? primary.key : Object.keys(outs)[0];
+  $('mainOut').textContent = num(outs[pk]);
+  $('mainUnit').textContent = (primary && primary.unit) || '';
+  const badge = $('statusBadge'); badge.textContent = r.status || '-'; badge.className = 'status ' + (['safe','warning','critical'].includes(r.status) ? r.status : 'safe');
+  $('calcId').textContent = sc.id + ' · triggered_threshold_index=' + (r.triggered_threshold_index === undefined ? '-' : r.triggered_threshold_index);
+  const ob = $('outBody'); ob.innerHTML='';
+  Object.keys(outs).forEach(k=>{ const o=sc.outputs.find(x=>x.key===k); const tr=document.createElement('tr'); tr.innerHTML='<td class="mono">'+k+'</td><td class="mono">'+num(outs[k])+'</td><td>'+((o&&o.unit)||'')+'</td>'; ob.appendChild(tr); });
+  const sb = $('stepBody'); sb.innerHTML='';
+  ((r && r.steps) || []).forEach(s=>{ const tr=document.createElement('tr'); tr.innerHTML='<td>'+s.step_no+'</td><td class="mono">'+num(s.formula)+'</td><td class="mono">'+num(s.substituted)+'</td><td class="mono">'+num(s.value)+'</td><td>'+num(s.unit)+'</td>'; sb.appendChild(tr); });
+}
+sel.addEventListener('change', ()=>{ buildFields(sel.value); $('pdfBtn').href = SCHEMAS[sel.value].url; run(); });
+caseSel.addEventListener('change', ()=>{
+  const idx = caseSel.value; if(idx==='') return;
+  const c = SCHEMAS[sel.value].cases[Number(idx)];
+  Object.entries(c.inputs||{}).forEach(([k,v])=>{ const el=document.getElementById('f_'+k); if(el) el.value=v; });
+  Object.entries(c.units||{}).forEach(([k,v])=>{ const el=document.getElementById('u_'+k); if(el) el.value=v; });
+  run();
+});
+$('runBtn').addEventListener('click', run);
+$('resetBtn').addEventListener('click', ()=>{ buildFields(sel.value); run(); });
+buildFields(sel.value); run();
+
+</script></body></html>

@@ -1,0 +1,764 @@
+{
+  "article_id": "TRD-03590",
+  "article_key": "wind-farm-grid-power-quality-extreme-stress-test",
+  "content_type": "data_trend_report",
+  "domain": "NE",
+  "sub_category": "NE-03",
+  "report_url": "https://www.supercalculator.top/insights/wind-farm-grid-power-quality-extreme-stress-test",
+  "calculators": [
+    {
+      "id": "NE-1873",
+      "slug": "e6-wind_power-04-001--ne-1873",
+      "url": "https://www.supercalculator.top/calc/e6-wind_power-04-001--ne-1873",
+      "standard_ref": "EXT6-GBT19963",
+      "title_en": "Wind Farm Grid Connection & Power Quality — 110 kV Booster Station, LVRT 625 ms",
+      "title_zh": "风电场并网与电能质量 · 110kV 升压站 · 低穿 625ms 校核",
+      "source_file": "src/e6-wind_power-04-001--ne-1873.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "wind_speed",
+            "type": "number",
+            "default_value": 10,
+            "min": 0,
+            "max": 50,
+            "step": 0.1,
+            "default_unit": "m/s",
+            "allowed_units": [
+              "m/s",
+              "km/h",
+              "mph"
+            ],
+            "unit_factors_to_si": {
+              "m/s": 1,
+              "km/h": 0.2777778,
+              "mph": 0.44704
+            }
+          },
+          {
+            "key": "air_density",
+            "type": "number",
+            "default_value": 1.225,
+            "min": 0.5,
+            "max": 1.5,
+            "step": 0.001,
+            "default_unit": "kg/m3",
+            "allowed_units": [
+              "kg/m3",
+              "g/cm3",
+              "lb/ft3"
+            ],
+            "unit_factors_to_si": {
+              "kg/m3": 1,
+              "g/cm3": 1000,
+              "lb/ft3": 16.0185
+            }
+          },
+          {
+            "key": "rotor_diameter",
+            "type": "number",
+            "default_value": 120,
+            "min": 10,
+            "max": 300,
+            "step": 0.1,
+            "default_unit": "m",
+            "allowed_units": [
+              "m",
+              "ft"
+            ],
+            "unit_factors_to_si": {
+              "m": 1,
+              "ft": 0.3048
+            }
+          },
+          {
+            "key": "cp",
+            "type": "number",
+            "default_value": 0.45,
+            "min": 0,
+            "max": 0.593,
+            "step": 0.001,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "rated_power",
+            "type": "number",
+            "default_value": 5,
+            "min": 0.1,
+            "max": 20,
+            "step": 0.1,
+            "default_unit": "MW",
+            "allowed_units": [
+              "MW",
+              "kW",
+              "W"
+            ],
+            "unit_factors_to_si": {
+              "MW": 1,
+              "kW": 0.001,
+              "W": 0.000001
+            }
+          },
+          {
+            "key": "voltage_dip_pu",
+            "type": "number",
+            "default_value": 0.2,
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "default_unit": "p.u.",
+            "allowed_units": [
+              "p.u.",
+              "%"
+            ],
+            "unit_factors_to_si": {
+              "p.u.": 1,
+              "%": 0.01
+            }
+          },
+          {
+            "key": "lvrt_duration_ms",
+            "type": "number",
+            "default_value": 625,
+            "min": 0,
+            "max": 3000,
+            "step": 1,
+            "default_unit": "ms",
+            "allowed_units": [
+              "ms",
+              "s"
+            ],
+            "unit_factors_to_si": {
+              "ms": 1,
+              "s": 1000
+            }
+          },
+          {
+            "key": "scr",
+            "type": "number",
+            "default_value": 5,
+            "min": 1,
+            "max": 50,
+            "step": 0.1,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "thd_percent",
+            "type": "number",
+            "default_value": 2,
+            "min": 0,
+            "max": 20,
+            "step": 0.1,
+            "default_unit": "%",
+            "allowed_units": [
+              "%",
+              "p.u."
+            ],
+            "unit_factors_to_si": {
+              "%": 1,
+              "p.u.": 100
+            }
+          },
+          {
+            "key": "freq_dev_hz",
+            "type": "number",
+            "default_value": 0.05,
+            "min": 0,
+            "max": 2,
+            "step": 0.01,
+            "default_unit": "Hz",
+            "allowed_units": [
+              "Hz",
+              "mHz"
+            ],
+            "unit_factors_to_si": {
+              "Hz": 1,
+              "mHz": 0.001
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "key": "p_theoretical_kw",
+            "unit": "kW",
+            "precision": 2,
+            "is_primary": true
+          },
+          {
+            "key": "capacity_factor_percent",
+            "unit": "%",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "lvrt_margin_ms",
+            "unit": "ms",
+            "precision": 1,
+            "is_primary": false
+          },
+          {
+            "key": "voltage_dip_percent",
+            "unit": "%",
+            "precision": 1,
+            "is_primary": false
+          },
+          {
+            "key": "thd_ratio",
+            "unit": "empty",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "grid_strength_index",
+            "unit": "empty",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "overall_score",
+            "unit": "分",
+            "precision": 1,
+            "is_primary": false
+          },
+          {
+            "key": "status_code",
+            "unit": "index",
+            "precision": 0,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准常规工况",
+          "name_zh_tw": "標準常規工況",
+          "name_en": "Standard Operating Condition",
+          "name_ja": "標準運転条件",
+          "name_fr": "Condition de service standard",
+          "name_es": "Condición operativa estándar",
+          "inputs": {
+            "wind_speed": 10,
+            "air_density": 1.225,
+            "rotor_diameter": 120,
+            "cp": 0.45,
+            "rated_power": 5,
+            "voltage_dip_pu": 0.2,
+            "lvrt_duration_ms": 500,
+            "scr": 5,
+            "thd_percent": 2,
+            "freq_dev_hz": 0.05
+          },
+          "units": {
+            "wind_speed": "m/s",
+            "air_density": "kg/m3",
+            "rotor_diameter": "m",
+            "cp": "empty",
+            "rated_power": "MW",
+            "voltage_dip_pu": "p.u.",
+            "lvrt_duration_ms": "ms",
+            "scr": "empty",
+            "thd_percent": "%",
+            "freq_dev_hz": "Hz"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "高负荷临界工况",
+          "name_zh_tw": "高負荷臨界工況",
+          "name_en": "High-Load Boundary Condition",
+          "name_ja": "高負荷・境界条件",
+          "name_fr": "Condition limite de charge élevée",
+          "name_es": "Condición límite de alta carga",
+          "inputs": {
+            "wind_speed": 12,
+            "air_density": 1.225,
+            "rotor_diameter": 120,
+            "cp": 0.48,
+            "rated_power": 5,
+            "voltage_dip_pu": 0.2,
+            "lvrt_duration_ms": 600,
+            "scr": 2.5,
+            "thd_percent": 3.5,
+            "freq_dev_hz": 0.25
+          },
+          "units": {
+            "wind_speed": "m/s",
+            "air_density": "kg/m3",
+            "rotor_diameter": "m",
+            "cp": "empty",
+            "rated_power": "MW",
+            "voltage_dip_pu": "p.u.",
+            "lvrt_duration_ms": "ms",
+            "scr": "empty",
+            "thd_percent": "%",
+            "freq_dev_hz": "Hz"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限告警工况",
+          "name_zh_tw": "超限告警工況",
+          "name_en": "Over-Limit Critical Alert",
+          "name_ja": "許容超過・警告条件",
+          "name_fr": "Alerte critique de dépassement",
+          "name_es": "Alerta crítica por exceso",
+          "inputs": {
+            "wind_speed": 15,
+            "air_density": 1.225,
+            "rotor_diameter": 120,
+            "cp": 0.5,
+            "rated_power": 5,
+            "voltage_dip_pu": 0.15,
+            "lvrt_duration_ms": 800,
+            "scr": 1.5,
+            "thd_percent": 6,
+            "freq_dev_hz": 0.6
+          },
+          "units": {
+            "wind_speed": "m/s",
+            "air_density": "kg/m3",
+            "rotor_diameter": "m",
+            "cp": "empty",
+            "rated_power": "MW",
+            "voltage_dip_pu": "p.u.",
+            "lvrt_duration_ms": "ms",
+            "scr": "empty",
+            "thd_percent": "%",
+            "freq_dev_hz": "Hz"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "英制/混合单位换算工况",
+          "name_zh_tw": "英制/混合單位換算工況",
+          "name_en": "Imperial / Mixed Units Condition",
+          "name_ja": "ヤードポンド・混合単位条件",
+          "name_fr": "Condition unités impériales / mixtes",
+          "name_es": "Condición unidades imperiales / mixtas",
+          "inputs": {
+            "wind_speed": 22.37,
+            "air_density": 0.0765,
+            "rotor_diameter": 393.7,
+            "cp": 0.45,
+            "rated_power": 5000,
+            "voltage_dip_pu": 20,
+            "lvrt_duration_ms": 0.5,
+            "scr": 5,
+            "thd_percent": 2,
+            "freq_dev_hz": 0.05
+          },
+          "units": {
+            "wind_speed": "mph",
+            "air_density": "lb/ft3",
+            "rotor_diameter": "ft",
+            "cp": "empty",
+            "rated_power": "kW",
+            "voltage_dip_pu": "%",
+            "lvrt_duration_ms": "s",
+            "scr": "empty",
+            "thd_percent": "%",
+            "freq_dev_hz": "Hz"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密裕度校核工况",
+          "name_zh_tw": "精密裕度校核工況",
+          "name_en": "Precision Margin Verification",
+          "name_ja": "精密マージン検証条件",
+          "name_fr": "Vérification de marge de précision",
+          "name_es": "Verificación de margen de precisión",
+          "inputs": {
+            "wind_speed": 9.5,
+            "air_density": 1.225,
+            "rotor_diameter": 120,
+            "cp": 0.44,
+            "rated_power": 5,
+            "voltage_dip_pu": 0.2,
+            "lvrt_duration_ms": 550,
+            "scr": 4,
+            "thd_percent": 2.5,
+            "freq_dev_hz": 0.1
+          },
+          "units": {
+            "wind_speed": "m/s",
+            "air_density": "kg/m3",
+            "rotor_diameter": "m",
+            "cp": "empty",
+            "rated_power": "MW",
+            "voltage_dip_pu": "p.u.",
+            "lvrt_duration_ms": "ms",
+            "scr": "empty",
+            "thd_percent": "%",
+            "freq_dev_hz": "Hz"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    },
+    {
+      "id": "NE-1198",
+      "slug": "ne-03-054--ne-1198",
+      "url": "https://www.supercalculator.top/calc/ne-03-054--ne-1198",
+      "standard_ref": "AUTH-NE-IEC61400",
+      "title_en": "Offshore 15MW Wind Turbine · Turbulence Intensity Verification Calculator",
+      "title_zh": "海上 15MW 机组 · 湍流强度校核计算器",
+      "source_file": "src/ne-03-054--ne-1198.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "wind_speed_hub",
+            "type": "number",
+            "default_value": 11,
+            "min": 0,
+            "max": 60,
+            "step": 0.1,
+            "default_unit": "m/s",
+            "allowed_units": [
+              "m/s",
+              "km/h",
+              "mph",
+              "kn"
+            ],
+            "unit_factors_to_si": {
+              "m/s": 1,
+              "km/h": 0.2777778,
+              "mph": 0.44704,
+              "kn": 0.514444
+            }
+          },
+          {
+            "key": "air_density",
+            "type": "number",
+            "default_value": 1.225,
+            "min": 0.5,
+            "max": 2,
+            "step": 0.001,
+            "default_unit": "kg/m3",
+            "allowed_units": [
+              "kg/m3",
+              "g/cm3",
+              "lb/ft3"
+            ],
+            "unit_factors_to_si": {
+              "kg/m3": 1,
+              "g/cm3": 1000,
+              "lb/ft3": 16.018463
+            }
+          },
+          {
+            "key": "rotor_diameter",
+            "type": "number",
+            "default_value": 240,
+            "min": 50,
+            "max": 400,
+            "step": 0.5,
+            "default_unit": "m",
+            "allowed_units": [
+              "m",
+              "cm",
+              "mm",
+              "ft"
+            ],
+            "unit_factors_to_si": {
+              "m": 1,
+              "cm": 0.01,
+              "mm": 0.001,
+              "ft": 0.3048
+            }
+          },
+          {
+            "key": "cp_power_coefficient",
+            "type": "number",
+            "default_value": 0.47,
+            "min": 0.05,
+            "max": 0.593,
+            "step": 0.001,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "rated_power",
+            "type": "number",
+            "default_value": 15,
+            "min": 0.1,
+            "max": 30,
+            "step": 0.1,
+            "default_unit": "MW",
+            "allowed_units": [
+              "MW",
+              "kW",
+              "GW",
+              "W",
+              "hp"
+            ],
+            "unit_factors_to_si": {
+              "MW": 1,
+              "kW": 0.001,
+              "GW": 1000,
+              "W": 0.000001,
+              "hp": 0.0007457
+            }
+          },
+          {
+            "key": "turbulence_class",
+            "type": "select",
+            "default_value": "B",
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            },
+            "options": [
+              {
+                "value": "A+",
+                "label_zh": "A+ 级（I_ref = 0.18，最严酷）",
+                "label_en": "Class A+ (I_ref = 0.18, harshest)"
+              },
+              {
+                "value": "A",
+                "label_zh": "A 级（I_ref = 0.16，高湍流）",
+                "label_en": "Class A (I_ref = 0.16, high turbulence)"
+              },
+              {
+                "value": "B",
+                "label_zh": "B 级（I_ref = 0.14，中湍流）",
+                "label_en": "Class B (I_ref = 0.14, medium turbulence)"
+              },
+              {
+                "value": "C",
+                "label_zh": "C 级（I_ref = 0.12，低湍流）",
+                "label_en": "Class C (I_ref = 0.12, low turbulence)"
+              }
+            ]
+          },
+          {
+            "key": "ti_measured",
+            "type": "number",
+            "default_value": 12,
+            "min": 0,
+            "max": 60,
+            "step": 0.1,
+            "default_unit": "%",
+            "allowed_units": [
+              "%",
+              "ratio"
+            ],
+            "unit_factors_to_si": {
+              "%": 1,
+              "ratio": 100
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "key": "turbulence_ratio",
+            "unit": "—",
+            "precision": 3,
+            "is_primary": true
+          },
+          {
+            "key": "sigma1_ms",
+            "unit": "m/s",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "ti_design_pct",
+            "unit": "%",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "ti_measured_pct",
+            "unit": "%",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "swept_area_m2",
+            "unit": "m²",
+            "precision": 1,
+            "is_primary": false
+          },
+          {
+            "key": "aero_power_mw",
+            "unit": "MW",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "output_power_mw",
+            "unit": "MW",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "capacity_factor_pct",
+            "unit": "%",
+            "precision": 2,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准常规工况",
+          "name_zh_tw": "標準常規工況",
+          "name_en": "Standard Operating Condition",
+          "name_ja": "標準運転条件",
+          "name_fr": "Condition de service standard",
+          "name_es": "Condición operativa estándar",
+          "inputs": {
+            "wind_speed_hub": 11,
+            "air_density": 1.225,
+            "rotor_diameter": 240,
+            "cp_power_coefficient": 0.47,
+            "rated_power": 15,
+            "turbulence_class": "B",
+            "ti_measured": 11
+          },
+          "units": {
+            "wind_speed_hub": "m/s",
+            "air_density": "kg/m3",
+            "rotor_diameter": "m",
+            "rated_power": "MW",
+            "ti_measured": "%"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "高负荷临界工况",
+          "name_zh_tw": "高負荷臨界工況",
+          "name_en": "High-Load Boundary Condition",
+          "name_ja": "高負荷・境界条件",
+          "name_fr": "Condition limite de charge élevée",
+          "name_es": "Condición límite de alta carga",
+          "inputs": {
+            "wind_speed_hub": 12,
+            "air_density": 1.225,
+            "rotor_diameter": 240,
+            "cp_power_coefficient": 0.46,
+            "rated_power": 15,
+            "turbulence_class": "B",
+            "ti_measured": 18.5
+          },
+          "units": {
+            "wind_speed_hub": "m/s",
+            "air_density": "kg/m3",
+            "rotor_diameter": "m",
+            "rated_power": "MW",
+            "ti_measured": "%"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限告警工况",
+          "name_zh_tw": "超限告警工況",
+          "name_en": "Over-Limit Critical Alert",
+          "name_ja": "許容超過・警告条件",
+          "name_fr": "Alerte critique de dépassement",
+          "name_es": "Alerta crítica por exceso",
+          "inputs": {
+            "wind_speed_hub": 10,
+            "air_density": 1.225,
+            "rotor_diameter": 240,
+            "cp_power_coefficient": 0.45,
+            "rated_power": 15,
+            "turbulence_class": "B",
+            "ti_measured": 25
+          },
+          "units": {
+            "wind_speed_hub": "m/s",
+            "air_density": "kg/m3",
+            "rotor_diameter": "m",
+            "rated_power": "MW",
+            "ti_measured": "%"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "英制/混合单位换算工况",
+          "name_zh_tw": "英制/混合單位換算工況",
+          "name_en": "Imperial / Mixed Units Condition",
+          "name_ja": "ヤードポンド・混合単位条件",
+          "name_fr": "Condition unités impériales / mixtes",
+          "name_es": "Condición unidades imperiales / mixtas",
+          "inputs": {
+            "wind_speed_hub": 24.6,
+            "air_density": 1.225,
+            "rotor_diameter": 787.4,
+            "cp_power_coefficient": 0.47,
+            "rated_power": 15,
+            "turbulence_class": "B",
+            "ti_measured": 11.5
+          },
+          "units": {
+            "wind_speed_hub": "mph",
+            "air_density": "kg/m3",
+            "rotor_diameter": "ft",
+            "rated_power": "MW",
+            "ti_measured": "%"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密裕度校核工况",
+          "name_zh_tw": "精密裕度校核工況",
+          "name_en": "Precision Margin Verification",
+          "name_ja": "精密マージン検証条件",
+          "name_fr": "Vérification de marge de précision",
+          "name_es": "Verificación de margen de precisión",
+          "inputs": {
+            "wind_speed_hub": 13,
+            "air_density": 1.225,
+            "rotor_diameter": 240,
+            "cp_power_coefficient": 0.472,
+            "rated_power": 15,
+            "turbulence_class": "B",
+            "ti_measured": 15
+          },
+          "units": {
+            "wind_speed_hub": "m/s",
+            "air_density": "kg/m3",
+            "rotor_diameter": "m",
+            "rated_power": "MW",
+            "ti_measured": "%"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    }
+  ]
+}

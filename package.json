@@ -1,0 +1,21 @@
+{
+  "name": "1-69-kw-to-429-416-one-5-mw-turbine-four-wind-cases-a-254-000-spread",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "1.69 kW to 429,416 kW: One 5 MW Turbine, Four Wind Cases, a 254,000× Spread — reproducible calculators & Insights report",
+  "license": "MIT",
+  "author": "TRANSCEND DATA LLC",
+  "scripts": {
+    "run": "node src/run_all.js",
+    "test": "node src/run_all.js"
+  },
+  "keywords": [
+    "New Energy & Storage",
+    "NE-03",
+    "trend",
+    "calculator",
+    "insights",
+    "open-data"
+  ]
+}
